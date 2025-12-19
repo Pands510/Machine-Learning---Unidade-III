@@ -1,0 +1,27 @@
+# Configurações de caminhos do projeto
+paths:
+  # Dados
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  external_data: "data/external/"
+  
+  # Modelos
+  models_dir: "models/"
+  saved_models:
+    random_forest: "models/random_forest.pkl"
+    xgboost: "models/xgboost.pkl"
+    neural_network: "models/neural_network.pkl"
+  
+  # Resultados
+  results_dir: "results/"
+  metrics: "results/metrics/"
+  plots: "results/plots/"
+  predictions: "results/predictions/"
+  
+  # Relatórios
+  reports: "reports/"
+  final_report: "reports/final_report.pdf"
+  
+  # Logs
+  logs: "logs/"
+  training_log: "logs/training.log"

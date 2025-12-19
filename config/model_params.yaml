@@ -1,0 +1,81 @@
+# Hiperparâmetros para cada modelo
+models:
+  
+  # Regressão Logística
+  logistic_regression:
+    class_weight: "balanced"
+    solver: "lbfgs"
+    max_iter: 1000
+    C: 1.0
+    penalty: "l2"
+    multi_class: "auto"
+    cv_params:
+      C: [0.001, 0.01, 0.1, 1, 10, 100]
+      penalty: ["l1", "l2"]
+      solver: ["liblinear", "saga"]
+  
+  # Random Forest
+  random_forest:
+    n_estimators: 100
+    max_depth: null  # None para profundidade ilimitada
+    min_samples_split: 2
+    min_samples_leaf: 1
+    max_features: "sqrt"
+    bootstrap: true
+    class_weight: "balanced_subsample"
+    n_jobs: -1
+    cv_params:
+      n_estimators: [50, 100, 200]
+      max_depth: [10, 20, 30, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: ["sqrt", "log2", null]
+  
+  # XGBoost
+  xgboost:
+    objective: "binary:logistic"  # ajustar se for multiclasse/regressão
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    gamma: 0
+    reg_alpha: 0
+    reg_lambda: 1
+    n_jobs: -1
+    cv_params:
+      n_estimators: [50, 100, 200]
+      max_depth: [3, 6, 9]
+      learning_rate: [0.01, 0.1, 0.2]
+      subsample: [0.6, 0.8, 1.0]
+      colsample_bytree: [0.6, 0.8, 1.0]
+  
+  # SVM
+  svm:
+    C: 1.0
+    kernel: "rbf"
+    gamma: "scale"
+    probability: true
+    class_weight: "balanced"
+    cv_params:
+      C: [0.1, 1, 10, 100]
+      kernel: ["linear", "rbf", "poly"]
+      gamma: ["scale", "auto", 0.01, 0.1]
+  
+  # Rede Neural (MLP)
+  neural_network:
+    hidden_layer_sizes: [100, 50]
+    activation: "relu"
+    solver: "adam"
+    alpha: 0.0001
+    batch_size: "auto"
+    learning_rate: "constant"
+    learning_rate_init: 0.001
+    max_iter: 200
+    early_stopping: true
+    validation_fraction: 0.1
+    cv_params:
+      hidden_layer_sizes: [[50], [100], [100, 50], [100, 50, 25]]
+      activation: ["relu", "tanh"]
+      alpha: [0.0001, 0.001, 0.01]
+      learning_rate_init: [0.001, 0.01, 0.1]

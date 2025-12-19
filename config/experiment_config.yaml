@@ -1,0 +1,55 @@
+# Configurações para experimentos
+experiment:
+  name: "experimento_final"
+  description: "Avaliação de múltiplos modelos no dataset combinado"
+  
+  # Modelos a serem testados
+  models_to_run:
+    - "logistic_regression"
+    - "random_forest"
+    - "xgboost"
+    - "svm"
+    - "neural_network"
+  
+  # Comparação
+  baseline_model: "logistic_regression"
+  comparison_metric: "f1_score"  # Métrica principal para comparação
+  
+  # Treinamento
+  training:
+    use_grid_search: true
+    grid_search_cv: 5
+    refit: true
+    scoring: "f1"  # Métrica para otimização
+    verbose: 1
+    
+  # Validação
+  validation:
+    use_cross_validation: true
+    cv_folds: 5
+    use_validation_set: true
+    
+  # Interpretação
+  interpretation:
+    calculate_feature_importance: true
+    calculate_shap_values: true
+    top_n_features: 20
+    
+  # Visualizações
+  visualizations:
+    save_plots: true
+    plot_format: "png"
+    dpi: 300
+    include:
+      - "confusion_matrix"
+      - "roc_curve"
+      - "precision_recall_curve"
+      - "learning_curve"
+      - "feature_importance"
+      - "shap_summary"
+      
+  # Logging
+  logging:
+    log_to_file: true
+    log_level: "INFO"
+    log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

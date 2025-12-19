@@ -1,0 +1,73 @@
+# Parâmetros gerais do projeto
+project:
+  name: "analise_dataset_excel"
+  version: "1.0"
+  random_seed: 42
+  n_jobs: -1  # usar todos os cores
+  
+# Configurações de dados
+data:
+  # Processamento dos 8 arquivos Excel
+  excel_files:
+    sheet_name: 0  # primeira aba
+    encoding: "utf-8"
+    na_values: ["?", "NA", "null", "NULL", ""]
+    
+  # Pré-processamento
+  preprocessing:
+    missing_values:
+      strategy: "mean"  # mean, median, most_frequent
+      fill_value: 0
+    
+    normalization:
+      method: "standard"  # standard, minmax, robust
+      feature_range: [0, 1]
+    
+    outlier_detection:
+      method: "iqr"  # iqr, zscore
+      threshold: 3.0
+    
+    categorical_encoding:
+      method: "onehot"  # onehot, label, target
+    
+    feature_selection:
+      method: "variance"  # variance, correlation, mutual_info
+      threshold: 0.01
+      
+  # Balanceamento (se necessário)
+  balancing:
+    method: "smote"  # smote, random_oversample, none
+    sampling_strategy: "auto"
+    k_neighbors: 5
+
+# Divisão dos dados
+split:
+  test_size: 0.2
+  val_size: 0.15  # do treino restante
+  shuffle: true
+  stratify: true  # se for classificação
+
+# Cross-validation
+cross_validation:
+  method: "stratified_kfold"  # kfold, stratified_kfold, timeseries_split
+  n_splits: 5
+  shuffle: true
+
+# Métricas de avaliação
+metrics:
+  classification:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+  
+  regression:
+    - "mse"
+    - "rmse"
+    - "mae"
+    - "r2"
+  
+  common:
+    - "confusion_matrix"
+    - "classification_report"

@@ -1,0 +1,70 @@
+# Mapeamento e configuração das colunas
+# (Importante para os 8 arquivos Excel)
+
+# Colunas que devem existir em todos os arquivos
+required_columns:
+  - "id"
+  - "timestamp"
+  - "target"
+
+# Tipos de dados esperados
+dtype_mapping:
+  id: "int64"
+  timestamp: "datetime64"
+  target: "int64"  # ou "float64" para regressão
+  categorical: "category"
+  numerical: "float64"
+
+# Colunas específicas para processamento
+columns:
+  
+  # Colunas para remover (se houver)
+  to_drop:
+    - "unnamed_0"
+    - "unnamed_column"
+    - "duplicate_id"
+  
+  # Colunas categóricas
+  categorical:
+    - "category_1"
+    - "category_2"
+    - "department"
+    - "region"
+  
+  # Colunas numéricas
+  numerical:
+    - "feature_1"
+    - "feature_2"
+    - "feature_3"
+    - "age"
+    - "salary"
+  
+  # Colunas temporais
+  temporal:
+    - "date"
+    - "timestamp"
+    - "year"
+    - "month"
+    - "day"
+  
+  # Colunas alvo
+  target:
+    classification: "target_class"
+    regression: "target_value"
+    multi_target: ["target_1", "target_2"]
+  
+  # Colunas de identificação
+  identifier:
+    - "id"
+    - "customer_id"
+    - "transaction_id"
+  
+  # Colunas para normalização
+  to_normalize:
+    - "feature_1"
+    - "feature_2"
+  
+  # Colunas para escala robusta
+  to_scale_robust:
+    - "feature_3"
+    - "feature_4"
